@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { portfolioContent } from '../data/content';
+import { Download, Languages, Menu, X } from 'lucide-react';
+import { useLanguage } from '../context/language-context';
 import { EDITORIAL_EASE } from '../lib/motion';
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
-  const { meta, nav } = portfolioContent;
+  const { content, isRtl, toggleLocale } = useLanguage();
+  const { meta, nav } = content;
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -59,15 +60,15 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur-md">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
       >
         {meta.skipToContent}
       </a>
 
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <a
           href="#hero"
-          className="group inline-flex items-center gap-3 text-sm font-semibold tracking-tight text-ink"
+          className="group inline-flex shrink-0 items-center gap-3 text-sm font-semibold tracking-tight text-ink"
         >
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-accent bg-accent-subtle font-mono text-xs font-semibold text-ink transition-colors group-hover:border-accent-hover group-hover:bg-accent">
             {meta.brandMonogram}
@@ -75,7 +76,7 @@ export function Navbar() {
           <span className="font-display text-base tracking-tight">{meta.brandName}</span>
         </a>
 
-        <nav aria-label={meta.primaryNavLabel} className="hidden md:block">
+        <nav aria-label={meta.primaryNavLabel} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => {
               const isActive = activeSection === item.id;
@@ -107,25 +108,46 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={isMobileMenuOpen ? meta.mobileMenuCloseLabel : meta.mobileMenuOpenLabel}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:border-border-strong hover:bg-surface-elevated md:hidden"
-        >
-          {isMobileMenuOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            aria-label={meta.languageToggleLabel}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-accent hover:bg-surface-elevated"
+          >
+            <Languages className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
+            <span>{meta.switchToLabel}</span>
+          </button>
+
+          <a
+            href={meta.cvFilePath}
+            download={meta.cvFileName}
+            className="hidden h-9 items-center gap-1.5 rounded-md border border-accent bg-accent px-3 text-xs font-semibold text-ink transition-colors hover:border-accent-hover hover:bg-accent-hover sm:inline-flex"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{meta.cvDownloadLabel}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMobileMenuOpen ? meta.mobileMenuCloseLabel : meta.mobileMenuOpenLabel}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:border-border-strong hover:bg-surface-elevated lg:hidden"
+          >
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-accent"
+        className={`h-[2px] w-full bg-accent ${isRtl ? 'origin-right' : 'origin-left'}`}
         aria-hidden="true"
       />
 
@@ -138,7 +160,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-            className="overflow-hidden border-t border-border bg-surface md:hidden"
+            className="overflow-hidden border-t border-border bg-surface lg:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 py-4">
               {nav.map((item) => {
@@ -152,7 +174,7 @@ export function Navbar() {
                       aria-current={isActive ? 'location' : undefined}
                       className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                         isActive
-                          ? 'border-l-2 border-accent-hover bg-surface-elevated text-ink'
+                          ? 'border-s-2 border-accent-hover bg-surface-elevated text-ink'
                           : 'text-muted hover:bg-surface-elevated hover:text-ink'
                       }`}
                     >
@@ -161,6 +183,18 @@ export function Navbar() {
                   </li>
                 );
               })}
+
+              <li className="mt-2 border-t border-border pt-3 sm:hidden">
+                <a
+                  href={meta.cvFilePath}
+                  download={meta.cvFileName}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>{meta.cvDownloadLabel}</span>
+                </a>
+              </li>
             </ul>
           </motion.nav>
         ) : null}

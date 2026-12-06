@@ -1,9 +1,10 @@
-import { portfolioContent } from '../data/content';
+import { useLanguage } from '../context/language-context';
 import { StaggerContainer, StaggerItem } from './Motion';
 import { SectionHeader } from './SectionHeader';
 
 export function Skills() {
-  const { skills } = portfolioContent;
+  const { content } = useLanguage();
+  const { skills } = content;
 
   return (
     <section id="skills" aria-labelledby="skills-heading" className="border-b border-border py-20 sm:py-28">
@@ -29,6 +30,7 @@ export function Skills() {
                   {group.items.map((skill) => (
                     <li
                       key={skill}
+                      dir="ltr"
                       className="whitespace-nowrap rounded-md border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink"
                     >
                       {skill}

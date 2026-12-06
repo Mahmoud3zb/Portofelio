@@ -1,9 +1,10 @@
-import { portfolioContent } from '../data/content';
+import { useLanguage } from '../context/language-context';
 import { Reveal } from './Motion';
 import { SectionHeader } from './SectionHeader';
 
 export function About() {
-  const { about } = portfolioContent;
+  const { content } = useLanguage();
+  const { about } = content;
 
   return (
     <section id="about" aria-labelledby="about-heading" className="border-b border-border py-20 sm:py-28">
@@ -34,7 +35,7 @@ export function About() {
                   <dt className="font-mono text-xs uppercase tracking-wider text-muted">
                     {item.label}
                   </dt>
-                  <dd className="text-sm font-medium text-ink sm:text-right">{item.value}</dd>
+                  <dd className="text-sm font-medium text-ink sm:text-end">{item.value}</dd>
                 </div>
               ))}
             </dl>

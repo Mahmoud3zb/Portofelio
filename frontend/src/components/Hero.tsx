@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
-import { portfolioContent } from '../data/content';
-import { GitHubIcon, LinkedInIcon } from './Icons';
+import { ArrowLeft, ArrowRight, Download, Mail, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/language-context';
 import { EDITORIAL_EASE } from '../lib/motion';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './Icons';
 
 const iconMap = {
+  whatsapp: WhatsAppIcon,
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   email: Mail,
@@ -29,7 +30,9 @@ const heroItem = {
 };
 
 export function Hero() {
-  const { hero, profile, contact } = portfolioContent;
+  const { content, isRtl } = useLanguage();
+  const { hero, profile, contact, meta } = content;
+  const DirectionArrow = isRtl ? ArrowLeft : ArrowRight;
 
   return (
     <section
@@ -39,7 +42,7 @@ export function Hero() {
     >
       <div className="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -top-24 left-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 start-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
         aria-hidden="true"
       />
 
@@ -82,42 +85,51 @@ export function Hero() {
             {hero.subheadline}
           </motion.p>
 
-          <motion.div variants={heroItem} className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div variants={heroItem} className="mt-9 flex flex-wrap items-center gap-3.5">
             <a
               href={hero.primaryCta.href}
               className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
             >
               <span>{hero.primaryCta.label}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <DirectionArrow className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <a
+              href={meta.cvFilePath}
+              download={meta.cvFileName}
+              className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-surface-elevated"
+            >
+              <Download className="h-4 w-4 text-accent-text" aria-hidden="true" />
+              <span>{hero.cvCtaLabel}</span>
             </a>
 
             <a
               href={hero.secondaryCta.href}
-              className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:bg-surface-elevated"
+              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-5 py-3 text-sm font-medium text-muted transition-colors hover:border-border-strong hover:text-ink"
             >
               {hero.secondaryCta.label}
             </a>
+          </motion.div>
 
-            <div className="flex items-center gap-2 sm:ml-2">
-              {contact.links.map((link) => {
-                const Icon = iconMap[link.id];
-                const isExternal = link.href.startsWith('http');
+          <motion.div variants={heroItem} className="mt-6 flex items-center gap-2.5">
+            {contact.links.map((link) => {
+              const Icon = iconMap[link.id];
+              const isExternal = link.href.startsWith('http');
 
-                return (
-                  <a
-                    key={link.id}
-                    href={link.href}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
-                    aria-label={link.label}
-                    title={link.label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-accent hover:text-ink"
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                );
-              })}
-            </div>
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  aria-label={link.label}
+                  title={link.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:border-accent hover:text-ink"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              );
+            })}
           </motion.div>
         </motion.div>
 
@@ -127,13 +139,13 @@ export function Hero() {
           transition={{ duration: 0.55, delay: 0.32, ease: EDITORIAL_EASE }}
           className="mt-16 grid grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-3"
         >
-          {hero.facts.map((fact) => (
+          {hero.facts.map((fact, idx) => (
             <div
               key={fact.label}
               className="rounded-lg border border-border bg-surface px-5 py-4 transition-colors hover:border-border-strong"
             >
               <dt className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted">
-                {fact.label === 'Location' ? (
+                {idx === 0 ? (
                   <MapPin className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
                 ) : null}
                 <span>{fact.label}</span>

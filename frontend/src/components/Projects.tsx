@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Expand, Layers, X } from 'lucide-react';
-import { portfolioContent, type ProjectItem } from '../data/content';
+import { useLanguage } from '../context/language-context';
+import type { ProjectItem } from '../data/content';
 import { EDITORIAL_EASE } from '../lib/motion';
 import { StaggerContainer, StaggerItem } from './Motion';
 import { SectionHeader } from './SectionHeader';
@@ -45,10 +46,10 @@ function ProjectCard({
     >
       <div
         className={`flex flex-col border-b border-border bg-surface-elevated ${
-          featured ? 'lg:col-span-7 lg:border-b-0 lg:border-r' : ''
+          featured ? 'lg:col-span-7 lg:border-b-0 lg:border-e' : ''
         }`}
       >
-        <div className="flex items-center justify-between border-b border-border bg-bg/70 px-3.5 py-2">
+        <div className="flex items-center justify-between border-b border-border bg-bg/70 px-3.5 py-2" dir="ltr">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-border-strong" />
             <span className="h-2 w-2 rounded-full bg-border-strong" />
@@ -75,14 +76,14 @@ function ProjectCard({
                 }`}
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/45 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 via-transparent to-transparent"
                 aria-hidden="true"
               />
               <button
                 type="button"
                 onClick={() => onPreview(project)}
                 aria-label={`${previewLabel} — ${project.title}`}
-                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-bg/85 px-2.5 py-1.5 font-mono text-[11px] font-medium text-ink backdrop-blur-sm transition-colors hover:border-accent hover:bg-bg"
+                className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-bg/85 px-3 py-1.5 font-mono text-[11px] font-medium text-ink backdrop-blur-sm transition-colors hover:border-accent hover:bg-bg"
               >
                 <Expand className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
                 <span>{previewLabel}</span>
@@ -112,11 +113,14 @@ function ProjectCard({
         <div>
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1.5">
-              {featured ? (
-                <span className="inline-flex items-center rounded-md border border-accent/50 bg-accent-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent-text">
-                  {featuredLabel}
-                </span>
-              ) : null}
+              <div className="flex flex-wrap items-center gap-2">
+                {featured ? (
+                  <span className="inline-flex items-center rounded-md border border-accent/50 bg-accent-subtle px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent-text">
+                    {featuredLabel}
+                  </span>
+                ) : null}
+                <span className="font-mono text-xs text-muted">{project.year}</span>
+              </div>
               <h3 className={`font-semibold text-ink ${featured ? 'text-2xl' : 'text-xl'}`}>
                 {project.title}
               </h3>
@@ -139,31 +143,47 @@ function ProjectCard({
           </p>
         </div>
 
-        <ul className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
-          {project.tech.map((item) => (
-            <li
-              key={item}
-              className="whitespace-nowrap rounded-md border border-border bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-medium text-ink"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6 space-y-4 border-t border-border pt-5">
+          <ul className="flex flex-wrap gap-2">
+            {project.tech.map((item) => (
+              <li
+                key={item}
+                dir="ltr"
+                className="whitespace-nowrap rounded-md border border-border bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-medium text-ink"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            onClick={() => onPreview(project)}
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-text transition-colors hover:text-ink"
+          >
+            <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{previewLabel}</span>
+          </button>
+        </div>
       </div>
     </article>
   );
 }
 
 export function Projects() {
-  const { projects } = portfolioContent;
-  const [previewProject, setPreviewProject] = useState<ProjectItem | null>(null);
+  const { content } = useLanguage();
+  const { projects } = content;
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+  const previewProject =
+    projects.items.find((item) => item.id === selectedProjectId) ?? null;
 
   useEffect(() => {
     if (!previewProject) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setPreviewProject(null);
+        setSelectedProjectId(null);
       }
     };
 
@@ -205,7 +225,7 @@ export function Projects() {
                 liveLabel={projects.liveButtonLabel}
                 previewLabel={projects.previewButtonLabel}
                 placeholderLabel={projects.placeholderLabel}
-                onPreview={setPreviewProject}
+                onPreview={(item) => setSelectedProjectId(item.id)}
               />
             </StaggerItem>
           ))}
@@ -222,7 +242,7 @@ export function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={() => setPreviewProject(null)}
+            onClick={() => setSelectedProjectId(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-bg/85 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
@@ -233,12 +253,17 @@ export function Projects() {
               onClick={(event) => event.stopPropagation()}
               className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-border-strong bg-surface shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+              <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
                 <div className="min-w-0">
-                  <h3 id="project-preview-title" className="truncate text-lg font-semibold text-ink">
-                    {previewProject.title}
-                  </h3>
-                  <p className="truncate font-mono text-xs text-muted">
+                  <div className="flex items-center gap-2.5">
+                    <h3 id="project-preview-title" className="truncate text-lg font-semibold text-ink sm:text-xl">
+                      {previewProject.title}
+                    </h3>
+                    <span className="shrink-0 rounded-md border border-border bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-muted">
+                      {previewProject.year}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate font-mono text-xs text-muted" dir="ltr">
                     {getDisplayHost(previewProject.liveUrl)}
                   </p>
                 </div>
@@ -255,7 +280,7 @@ export function Projects() {
                   </a>
                   <button
                     type="button"
-                    onClick={() => setPreviewProject(null)}
+                    onClick={() => setSelectedProjectId(null)}
                     aria-label={projects.closePreviewLabel}
                     className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface-elevated text-muted transition-colors hover:border-border-strong hover:text-ink"
                   >
@@ -264,14 +289,65 @@ export function Projects() {
                 </div>
               </div>
 
-              <div className="overflow-y-auto bg-bg p-4 sm:p-6">
-                {previewProject.image ? (
-                  <img
-                    src={previewProject.image}
-                    alt={previewProject.imageAlt}
-                    className="mx-auto w-full rounded-lg border border-border object-contain"
-                  />
-                ) : null}
+              <div className="overflow-y-auto p-5 sm:p-6">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <div className="space-y-5 lg:col-span-5">
+                    <div className="rounded-lg border border-border bg-bg/60 p-4">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-accent-text">
+                        {projects.caseStudyRoleLabel}
+                      </p>
+                      <p className="mt-1.5 text-sm font-medium text-ink">
+                        {previewProject.role}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                        {projects.caseStudyHighlightsLabel}
+                      </p>
+                      <ul className="mt-3 space-y-2.5">
+                        {previewProject.highlights.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                            <span
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-hover"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                        {projects.caseStudyStackLabel}
+                      </p>
+                      <ul className="mt-2.5 flex flex-wrap gap-2">
+                        {previewProject.tech.map((item) => (
+                          <li
+                            key={item}
+                            dir="ltr"
+                            className="rounded-md border border-border bg-surface-elevated px-2.5 py-1 font-mono text-[11px] font-medium text-ink"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    {previewProject.image ? (
+                      <div className="overflow-hidden rounded-lg border border-border bg-bg">
+                        <img
+                          src={previewProject.image}
+                          alt={previewProject.imageAlt}
+                          className="w-full object-contain"
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
               </div>
             </motion.div>
           </motion.div>

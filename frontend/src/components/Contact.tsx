@@ -1,18 +1,20 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
-import { portfolioContent } from '../data/content';
-import { GitHubIcon, LinkedInIcon } from './Icons';
+import { useLanguage } from '../context/language-context';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './Icons';
 import { Reveal, StaggerContainer, StaggerItem } from './Motion';
 import { SectionHeader } from './SectionHeader';
 
 const linkIcons = {
+  whatsapp: WhatsAppIcon,
   email: Mail,
   github: GitHubIcon,
   linkedin: LinkedInIcon,
 };
 
 export function Contact() {
-  const { contact, profile } = portfolioContent;
+  const { content } = useLanguage();
+  const { contact, profile } = content;
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -60,17 +62,33 @@ export function Contact() {
                     <p className="font-mono text-xs uppercase tracking-wider text-muted">
                       {contact.phoneLabel}
                     </p>
-                    <p className="mt-1 text-sm text-muted">{profile.phonePlaceholder}</p>
+                    <a
+                      href={profile.phoneHref}
+                      dir="ltr"
+                      className="mt-1 inline-block text-sm font-medium text-ink transition-colors hover:text-accent-text"
+                    >
+                      {profile.phoneDisplay}
+                    </a>
                   </div>
                 </div>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-6">
                 <a
-                  href={`mailto:${profile.email}`}
+                  href={profile.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:flex-initial"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
+                  <span>{contact.whatsappCtaLabel}</span>
+                </a>
+
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-border-strong bg-surface-elevated px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-accent sm:flex-initial"
+                >
+                  <Mail className="h-4 w-4 text-accent-text" aria-hidden="true" />
                   <span>{contact.emailCtaLabel}</span>
                 </a>
 
@@ -78,12 +96,12 @@ export function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-live="polite"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-border-strong bg-surface-elevated px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-accent sm:flex-initial"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border bg-bg/60 px-4 py-2.5 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-ink"
                 >
                   {copied ? (
-                    <Check className="h-4 w-4 text-accent-text" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
                   ) : (
-                    <Copy className="h-4 w-4 text-muted" aria-hidden="true" />
+                    <Copy className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
                   )}
                   <span>{copied ? contact.copiedEmailLabel : contact.copyEmailLabel}</span>
                 </button>
@@ -112,7 +130,7 @@ export function Contact() {
                         <p className="font-mono text-xs uppercase tracking-wider text-muted">
                           {link.label}
                         </p>
-                        <p className="mt-0.5 break-all text-sm font-medium text-ink sm:text-base">
+                        <p dir="ltr" className="mt-0.5 break-all text-sm font-medium text-ink sm:text-base">
                           {link.displayValue}
                         </p>
                       </div>

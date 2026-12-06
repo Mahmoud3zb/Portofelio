@@ -1,10 +1,11 @@
 import { Trophy } from 'lucide-react';
-import { portfolioContent } from '../data/content';
+import { useLanguage } from '../context/language-context';
 import { Reveal } from './Motion';
 import { SectionHeader } from './SectionHeader';
 
 export function Achievements() {
-  const { achievements } = portfolioContent;
+  const { content } = useLanguage();
+  const { achievements } = content;
 
   return (
     <section

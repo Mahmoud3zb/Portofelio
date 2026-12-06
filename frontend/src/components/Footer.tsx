@@ -1,8 +1,9 @@
 import { ArrowUp } from 'lucide-react';
-import { portfolioContent } from '../data/content';
+import { useLanguage } from '../context/language-context';
 
 export function Footer() {
-  const { footer, profile } = portfolioContent;
+  const { content } = useLanguage();
+  const { footer, profile } = content;
   const year = new Date().getFullYear();
 
   return (
@@ -28,4 +29,3 @@ export function Footer() {
     </footer>
   );
 }
-

@@ -1,10 +1,11 @@
 import { Award, GraduationCap } from 'lucide-react';
-import { portfolioContent } from '../data/content';
+import { useLanguage } from '../context/language-context';
 import { StaggerContainer, StaggerItem } from './Motion';
 import { SectionHeader } from './SectionHeader';
 
 export function Credentials() {
-  const { credentials } = portfolioContent;
+  const { content } = useLanguage();
+  const { credentials } = content;
 
   return (
     <section
@@ -61,6 +62,12 @@ export function Credentials() {
                     <p className="inline-flex rounded-md border border-border bg-surface-elevated px-3 py-1 font-mono text-xs text-ink">
                       {edu.period}
                     </p>
+                    <div className="border-t border-border pt-3">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                        {credentials.languagesLabel}
+                      </p>
+                      <p className="mt-1 text-sm text-ink">{edu.languages}</p>
+                    </div>
                   </article>
                 ))}
               </div>

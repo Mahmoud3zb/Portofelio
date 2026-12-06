@@ -9,24 +9,27 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
+import { LanguageProvider } from './context/LanguageContext';
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-bg text-ink">
-        <Navbar />
-        <main id="main-content">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Experience />
-          <Achievements />
-          <Credentials />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-bg text-ink">
+          <Navbar />
+          <main id="main-content">
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Achievements />
+            <Credentials />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </LanguageProvider>
   );
 }

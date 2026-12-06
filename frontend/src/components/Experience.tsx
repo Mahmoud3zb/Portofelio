@@ -1,10 +1,11 @@
 import { Briefcase } from 'lucide-react';
-import { portfolioContent } from '../data/content';
+import { useLanguage } from '../context/language-context';
 import { Reveal } from './Motion';
 import { SectionHeader } from './SectionHeader';
 
 export function Experience() {
-  const { experience } = portfolioContent;
+  const { content } = useLanguage();
+  const { experience } = content;
 
   return (
     <section
@@ -23,7 +24,7 @@ export function Experience() {
         <div className="space-y-6">
           {experience.items.map((item) => (
             <Reveal key={item.id}>
-              <article className="rounded-xl border border-border border-l-2 border-l-accent bg-surface p-6 transition-colors hover:border-border-strong hover:border-l-accent-hover sm:p-8">
+              <article className="rounded-xl border border-border border-s-2 border-s-accent bg-surface p-6 transition-colors hover:border-border-strong hover:border-s-accent-hover sm:p-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2.5 text-accent-text">
