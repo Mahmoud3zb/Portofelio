@@ -32,7 +32,7 @@ export function Achievements() {
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="rounded-md bg-accent px-2.5 py-0.5 font-mono text-xs font-semibold text-ink">
+                        <span className="rounded-md bg-accent px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-ink">
                           {item.placement}
                         </span>
                         <span className="font-mono text-xs text-muted">{item.date}</span>

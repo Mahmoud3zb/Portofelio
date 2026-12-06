@@ -131,7 +131,7 @@ function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${liveLabel} — ${project.title}`}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-accent bg-accent px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-accent bg-accent px-3 py-1.5 text-xs font-semibold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover"
             >
               <span>{liveLabel}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -273,7 +273,7 @@ export function Projects() {
                     href={previewProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-accent-hover"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3.5 py-2 text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
                   >
                     <span>{projects.liveButtonLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

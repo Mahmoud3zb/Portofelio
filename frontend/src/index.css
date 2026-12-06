@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface-elevated: #1c1c1c;
-  --border: #262626;
-  --border-strong: #363636;
-  --ink: #f5f5f5;
-  --muted: #8a8a8a;
-  --accent: #9e1b24;
-  --accent-hover: #c8323c;
-  --accent-text: #e0525b;
-  --accent-subtle: rgba(158, 27, 36, 0.14);
-  --accent-glow: rgba(158, 27, 36, 0.24);
+  --bg: #17050a;
+  --surface: #230911;
+  --surface-elevated: #300e19;
+  --border: #4b1a29;
+  --border-strong: #67263a;
+  --ink: #f3e6d3;
+  --muted: #c7b09b;
+  --accent: #d8b88a;
+  --accent-hover: #e6cba2;
+  --accent-ink: #17050a;
+  --accent-text: #e2c59a;
+  --accent-subtle: rgba(216, 184, 138, 0.12);
+  --accent-glow: rgba(216, 184, 138, 0.22);
 }
 
 @theme inline {
@@ -25,13 +26,15 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
   --color-accent-subtle: var(--accent-subtle);
   --color-accent-glow: var(--accent-glow);
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-ruqaa: "Aref Ruqaa", "IBM Plex Sans Arabic", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -45,11 +48,7 @@
   }
 
   html[dir="rtl"],
-  html[dir="rtl"] body,
-  html[dir="rtl"] h1,
-  html[dir="rtl"] h2,
-  html[dir="rtl"] h3,
-  html[dir="rtl"] h4 {
+  html[dir="rtl"] body {
     font-family: var(--font-arabic);
     letter-spacing: 0;
   }
@@ -70,10 +69,17 @@
 
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.015em;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3 {
+    font-family: var(--font-ruqaa);
+    letter-spacing: 0;
+    line-height: 1.35;
   }
 
   a,
@@ -88,14 +94,23 @@
   }
 }
 
+.font-signature-ar {
+  font-family: var(--font-ruqaa);
+}
+
+.font-signature-en {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
 .accent-glow-subtle {
-  box-shadow: 0 0 0 1px rgba(158, 27, 36, 0.35), 0 18px 44px -24px var(--accent-glow);
+  box-shadow: 0 0 0 1px rgba(216, 184, 138, 0.35), 0 18px 44px -24px var(--accent-glow);
 }
 
 .hero-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    linear-gradient(to right, rgba(243, 230, 211, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 230, 211, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 20% 25%, #000 35%, transparent 100%);
 }

@@ -78,7 +78,7 @@ export function Contact() {
                   href={profile.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:flex-initial"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover sm:flex-initial"
                 >
                   <WhatsAppIcon className="h-4 w-4" aria-hidden="true" />
                   <span>{contact.whatsappCtaLabel}</span>

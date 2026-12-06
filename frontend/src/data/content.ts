@@ -96,6 +96,7 @@ export interface PortfolioContent {
   hero: {
     eyebrow: string;
     headline: string;
+    signatureAccent: string;
     subheadline: string;
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
@@ -218,6 +219,7 @@ const enContent: PortfolioContent = {
   hero: {
     eyebrow: 'Front-End Developer | React Developer',
     headline: 'Mahmoud Azab Mohamed',
+    signatureAccent: 'محمود عزب',
     subheadline:
       'Front-End Developer specializing in React.js and TypeScript with 2+ years of freelance experience delivering production web applications: a Learning Management System, a multi-tenant SaaS dashboard, a bilingual CMS agency website, a corporate website, and a QR-code digital menu.',
     primaryCta: {
@@ -591,6 +593,7 @@ const arContent: PortfolioContent = {
   hero: {
     eyebrow: 'مطوّر واجهات أمامية | مطوّر React',
     headline: 'محمود عزب محمد',
+    signatureAccent: 'Mahmoud Azab',
     subheadline:
       'مطوّر واجهات أمامية متخصص في React.js و TypeScript بخبرة تتجاوز عامين في العمل الحر وتسليم تطبيقات ويب إنتاجية: منصة تعليمية (LMS)، ونظام SaaS متعدد الفروع، وموقع وكالة ثنائي اللغة مع لوحة CMS، وموقع شركات، ومنيو رقمي بـ QR.',
     primaryCta: {

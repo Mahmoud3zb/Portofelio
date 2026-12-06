@@ -60,7 +60,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur-md">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
       >
         {meta.skipToContent}
       </a>
@@ -70,10 +70,16 @@ export function Navbar() {
           href="#hero"
           className="group inline-flex shrink-0 items-center gap-3 text-sm font-semibold tracking-tight text-ink"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-accent bg-accent-subtle font-mono text-xs font-semibold text-ink transition-colors group-hover:border-accent-hover group-hover:bg-accent">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-accent bg-accent-subtle font-display text-sm font-bold italic text-ink transition-colors group-hover:border-accent-hover group-hover:bg-accent group-hover:text-accent-ink">
             {meta.brandMonogram}
           </span>
-          <span className="font-display text-base tracking-tight">{meta.brandName}</span>
+          <span
+            className={`tracking-tight ${
+              isRtl ? 'font-signature-ar text-xl font-bold' : 'font-signature-en text-xl font-semibold'
+            }`}
+          >
+            {meta.brandName}
+          </span>
         </a>
 
         <nav aria-label={meta.primaryNavLabel} className="hidden lg:block">
@@ -122,7 +128,7 @@ export function Navbar() {
           <a
             href={meta.cvFilePath}
             download={meta.cvFileName}
-            className="hidden h-9 items-center gap-1.5 rounded-md border border-accent bg-accent px-3 text-xs font-semibold text-ink transition-colors hover:border-accent-hover hover:bg-accent-hover sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-md border border-accent bg-accent px-3 text-xs font-semibold text-accent-ink transition-colors hover:border-accent-hover hover:bg-accent-hover sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{meta.cvDownloadLabel}</span>
@@ -189,7 +195,7 @@ export function Navbar() {
                   href={meta.cvFilePath}
                   download={meta.cvFileName}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
                   <span>{meta.cvDownloadLabel}</span>

@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#0A0A0A" />
-  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#141414" stroke="#262626" stroke-width="2" />
-  <rect x="48" y="48" width="6" height="534" rx="3" fill="#9E1B24" />
-  <rect x="104" y="112" width="64" height="64" rx="12" fill="#1C1C1C" stroke="#9E1B24" stroke-width="2" />
-  <text x="136" y="153" text-anchor="middle" fill="#F5F5F5" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700">MA</text>
-  <text x="104" y="255" fill="#E0525B" font-family="monospace" font-size="22" font-weight="600" letter-spacing="3">FRONT-END DEVELOPER | REACT DEVELOPER</text>
-  <text x="104" y="340" fill="#F5F5F5" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="700">Mahmoud Azab Mohamed</text>
-  <text x="104" y="410" fill="#8A8A8A" font-family="Inter, system-ui, sans-serif" font-size="28">React.js · TypeScript · Tailwind CSS · Bilingual RTL/LTR · Multi-Tenant SaaS</text>
-  <line x1="104" y1="472" x2="1096" y2="472" stroke="#262626" stroke-width="1.5" />
-  <text x="104" y="524" fill="#F5F5F5" font-family="monospace" font-size="20">Cairo, Egypt · github.com/Mahmoud3zb · linkedin.com/in/mahmoud-3zb</text>
+  <rect width="1200" height="630" fill="#17050A" />
+  <rect x="48" y="48" width="1104" height="534" rx="20" fill="#230911" stroke="#4B1A29" stroke-width="2" />
+  <rect x="48" y="48" width="6" height="534" rx="3" fill="#D8B88A" />
+  <rect x="104" y="112" width="64" height="64" rx="12" fill="#300E19" stroke="#D8B88A" stroke-width="2" />
+  <text x="136" y="154" text-anchor="middle" fill="#F3E6D3" font-family="Georgia, serif" font-style="italic" font-size="26" font-weight="700">MA</text>
+  <text x="104" y="255" fill="#E2C59A" font-family="monospace" font-size="22" font-weight="600" letter-spacing="3">FRONT-END DEVELOPER | REACT DEVELOPER</text>
+  <text x="104" y="344" fill="#F3E6D3" font-family="Georgia, serif" font-style="italic" font-size="68" font-weight="700">Mahmoud Azab Mohamed</text>
+  <text x="104" y="412" fill="#C7B09B" font-family="Inter, system-ui, sans-serif" font-size="28">React.js · TypeScript · Tailwind CSS · Bilingual RTL/LTR · Multi-Tenant SaaS</text>
+  <line x1="104" y1="472" x2="1096" y2="472" stroke="#4B1A29" stroke-width="1.5" />
+  <text x="104" y="524" fill="#F3E6D3" font-family="monospace" font-size="20">Cairo, Egypt · github.com/Mahmoud3zb · linkedin.com/in/mahmoud-3zb</text>
 </svg>
-

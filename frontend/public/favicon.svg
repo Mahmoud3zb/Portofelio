@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0A0A0A" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#9E1B24" stroke-width="2.5" />
+  <rect width="64" height="64" rx="14" fill="#17050A" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#D8B88A" stroke-width="2.2" />
   <text
     x="32"
     y="41"
     text-anchor="middle"
-    fill="#F5F5F5"
-    font-family="Space Grotesk, Inter, system-ui, sans-serif"
-    font-size="25"
+    fill="#F3E6D3"
+    font-family="Cormorant Garamond, Georgia, serif"
+    font-size="27"
     font-weight="700"
-    letter-spacing="-0.5"
+    font-style="italic"
   >
     MA
   </text>
-  <rect x="20" y="48" width="24" height="2.5" rx="1.25" fill="#C8323C" />
+  <rect x="20" y="48" width="24" height="2" rx="1" fill="#D8B88A" />
 </svg>
