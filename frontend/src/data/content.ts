@@ -165,6 +165,21 @@ export interface PortfolioContent {
     copiedEmailLabel: string;
     phoneLabel: string;
     locationLabel: string;
+    form: {
+      heading: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      submitLabel: string;
+      submittingLabel: string;
+      successWebhookMessage: string;
+      successFallbackMessage: string;
+      errorMessage: string;
+      validationMessage: string;
+    };
     links: SocialLink[];
   };
   footer: {
@@ -519,6 +534,21 @@ const enContent: PortfolioContent = {
     copiedEmailLabel: 'Email Copied',
     phoneLabel: 'Phone',
     locationLabel: 'Location',
+    form: {
+      heading: 'Send a Direct Message',
+      nameLabel: 'Your Name',
+      namePlaceholder: 'e.g. Ahmed Hassan',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'you@company.com',
+      messageLabel: 'Project Details',
+      messagePlaceholder: 'Tell me about your project, timeline, or role...',
+      submitLabel: 'Send Message',
+      submittingLabel: 'Sending...',
+      successWebhookMessage: 'Message sent successfully. I will get back to you soon.',
+      successFallbackMessage: 'Opening your email app with your message pre-filled.',
+      errorMessage: 'Could not send right now. Please reach out via WhatsApp or email directly.',
+      validationMessage: 'Please fill in your name, a valid email, and your message.',
+    },
     links: [
       {
         id: 'whatsapp',
@@ -893,6 +923,21 @@ const arContent: PortfolioContent = {
     copiedEmailLabel: 'تم النسخ',
     phoneLabel: 'الهاتف',
     locationLabel: 'الموقع',
+    form: {
+      heading: 'ابعت رسالة مباشرة',
+      nameLabel: 'الاسم',
+      namePlaceholder: 'مثال: أحمد حسن',
+      emailLabel: 'البريد الإلكتروني',
+      emailPlaceholder: 'you@company.com',
+      messageLabel: 'تفاصيل المشروع أو الرسالة',
+      messagePlaceholder: 'احكيلي عن مشروعك أو الفرصة المتاحة...',
+      submitLabel: 'إرسال الرسالة',
+      submittingLabel: 'جاري الإرسال...',
+      successWebhookMessage: 'تم إرسال رسالتك بنجاح! هتواصل معاك في أقرب وقت.',
+      successFallbackMessage: 'تم فتح تطبيق البريد الإلكتروني برسالتك جاهزة للإرسال.',
+      errorMessage: 'تعذّر الإرسال حالياً. يمكنك التواصل مباشرة عبر واتساب أو البريد الإلكتروني.',
+      validationMessage: 'من فضلك اكتب اسمك وبريد إلكتروني صحيح والرسالة.',
+    },
     links: [
       {
         id: 'whatsapp',

@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Download, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/language-context';
 import { EDITORIAL_EASE } from '../lib/motion';
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './Icons';
+
+const HeroCanvas = lazy(() => import('./HeroCanvas'));
 
 const iconMap = {
   whatsapp: WhatsAppIcon,
@@ -41,6 +44,9 @@ export function Hero() {
       className="relative overflow-hidden border-b border-border py-20 sm:py-28 lg:py-36"
     >
       <div className="hero-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
+      <Suspense fallback={null}>
+        <HeroCanvas />
+      </Suspense>
       <div
         className="pointer-events-none absolute -top-24 start-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
         aria-hidden="true"
